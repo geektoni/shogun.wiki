@@ -94,19 +94,20 @@ int fantastic_method(int a)
 * Variable and function names are all lowercase (except for class Con/Destructors) syllables/subwords are separated by '_', e.g. `compute_kernel_value()`, `my_local_variable`;
 * Features and preprocessors are prefixed with featureclass (e.g. Dense/Sparse) followed by featuretype (Real/Byte/...);
 
-### Other general rules
+### Types
 * Please use only these types:
 ```c++
-char		// (8bit char(maybe signed or unsigned))
-uint8_t		// (8bit unsigned char)
-uint16_t	// (16bit unsigned short)
-uint32_t	// (32bit unsinged int)
-int32_t		// (32bit int)
-int64_t		// (64bit int)
-float32_t	// (32bit float)
-float64_t	// (64bit float)
-floatmax_t	// (96bit or 128bit float depending on arch)
+char		
+uint8_t		
+uint16_t	
+uint32_t	
+int32_t		
+int64_t		
+float32_t	
+float64_t	
+floatmax_t	
 ```
+### Other general rules
 * Classes must be (directly or indirectly) derived from `CSGObject`;
 * Don't use `fprintf`/`printf`/`cout`, but `SG_DEBUG`/`SG_INFO`/`SG_WARNING`/`SG_ERROR`/`SG_PRINT` (if in a from `CSGObject` derived object) or the static `SG_SDEBUG`/... functions;
 
