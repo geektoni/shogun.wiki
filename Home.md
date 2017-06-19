@@ -1,6 +1,8 @@
 # Shogun Style Guidelines
 
-Shogun is a large project with many contributors and we have decided to define some general coding guidelines which form a "Shogun Standard" which should be followed when writing code for the toolbox. That was made to maintain a clean and polished code-base. Shogun use an automatic style checker (namely [Clang Format](http://releases.llvm.org/3.8.0/tools/clang/docs/ClangFormat.html)) to verify if code follows Shogun's coding guidelines. Please make sure that your patches conform to these guidelines, otherwise our Continuous Integration tools will spot these errors and they will mark your pull requests as failed.
+Shogun use an automatic style checker (namely [Clang Format](http://releases.llvm.org/3.8.0/tools/clang/docs/ClangFormat.html)) to verify if code follows Shogun's coding guidelines. Please make sure that your patches conform to these guidelines, otherwise our Continuous Integration tools will spot these errors and they will mark your pull requests as failed.
+
+For instance, this is an example of the CIs moaning for style errors: https://travis-ci.org/shogun-toolbox/shogun/jobs/243359288#L493
 
 You can use our custom script, located in `<your_shogun_source_dir>/scripts/check_format.sh` to see if the code you have written follows our guidelines. The script will also give you instruction on how to fix style errors.
 Note that to use the script, `clang-format-3.8` must be installed on your system.
@@ -107,6 +109,11 @@ float32_t
 float64_t	
 floatmax_t	
 ```
+### Code Comments
+* When writing API docs, use detailed proper English (please use Doxygen style syntax);
+* DON'T do redundant code comments;
+* Code should be self-explaining, otherwise naming/structure is bad;
+
 ### Other general rules
 * Classes must be (directly or indirectly) derived from `CSGObject`;
 * Don't use `fprintf`/`printf`/`cout`, but `SG_DEBUG`/`SG_INFO`/`SG_WARNING`/`SG_ERROR`/`SG_PRINT` (if in a from `CSGObject` derived object) or the static `SG_SDEBUG`/... functions;
