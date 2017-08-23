@@ -16,9 +16,10 @@ Since Shogun's classes contain many variables of many different types, we needed
 * An `Any` object which store the actual value in a type-agnostic way;
 * A `step` variable which store a numerical "index" (it is used for data visualization with Tensorboard);
 
-
-
-
 ### Parameters' observers
+
+To analyze the data contained into the `ObservedValue` instanced, a series of parameter's observers were built.
+The base class is `ParameterObserverInterface`, which contains the virtual methods needed by an observer. The most important are:
+* `on_next()`: this is the main method that needs to be implemented in all the observers subclasses. Here the actual analysis of the `ObservedValue` happens;  
 
 ### SGObject
