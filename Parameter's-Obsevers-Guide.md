@@ -36,6 +36,33 @@ void CSGObject::observe(const ObservedValue value)
 ``` 
 Basically, when we want to make a measurement of a value, we have just to build the `ObservedValue`object and then to pass it to the `observe()` method. `RxCpp` will take care of sending it to all the observers.
 
+To append a `ParameterObserver` instance to an SGObject derived class the user has just to call the method
+`subscribe_to_parameters(ParameterObserverInterface * obs)` which will subscribe the `ParameterObserver` instance to the parameters' observable.
+```c++
+void CSGObject::subscribe_to_parameters(ParameterObserverInterface* obs)
+{
+	auto sub = rxcpp::make_subscriber<TimedObservedValue>(
+	    [obs](TimedObservedValue e) { obs->on_next(e); },
+	    [obs](std::exception_ptr ep) { obs->on_error(ep); },
+	    [obs]() { obs->on_complete(); });
+
+	// Create an observable which emits values only if they are about
+	// parameters selected by the observable.
+	auto subscription = m_observable_params
+	                        ->filter([obs](ObservedValue v) {
+		                        return obs->filter(v.get_name());
+		                    })
+	                        .timestamp()
+	                        .subscribe(sub);
+}
+```
+
+Since there can be many parameters emitted by a single `CSGObject` object, the provides also a method to
+list all the observable parameters.
+```c++
+void CSGObject::list_observable_parameters();
+``` 
+
 ### Example
 
 ### References
