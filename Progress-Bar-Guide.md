@@ -27,6 +27,7 @@ Here a brief explanation of the various parameters:
 
 ### Basic usage
 
+This is an example of the basic usage of a `progress` object. The method `print_progress()` has to be called whenever we want to update the progress bar. The method `complete()` terminate the progress bar printing and must be called once, at the end of the loop. This version can be also used under multi-threaded environment, however be advised that the execution might slow down a bit since we use locks to synchronize the threads to print a good looking progress bar.
 ```c++
 // Create a progress bar object
 auto pb = progress(range(0,10));
@@ -41,6 +42,8 @@ pb.complete();
 ```
 ### Range-based loops
 
+If the loops is plain and simple, this cool C++11 version can be used. The main differences from the basic version is that there is no need to call manually `print_progress()` or `complete()` methods, since the progress object will do that automagically.
+
 ```c++
 // It can be used also with the new range-based for loop
 // introduced with C++11 standard.
@@ -52,6 +55,8 @@ for (auto i: progress(range(0, 10)))
 
 ### Advanced usage
 
+This is an example of a more complex usage. Since `progress` support also custom stopping condition, here we are using a lambda to specify that the loop must end when the variable `condition` will have a value greater or equal to 5. Lambdas passed as condition must evaluate `true`, when the loop can continue, and `false` when the loop needs to end. 
+
 ```c++
 int condition=1;
 for (auto i : progress(
@@ -61,6 +66,7 @@ for (auto i : progress(
     [&]{ return condition < 5;})
 )
 {
+     condition++;
      // This will stop when condition >= 5;
 }
 ```
