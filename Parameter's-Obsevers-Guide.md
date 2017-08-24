@@ -26,3 +26,16 @@ The base class is `ParameterObserverInterface`, which contains the virtual metho
 All the parameter's observers contains also a member variable called `m_type`. It is an enumeration which identify which types of `ObservedValue` they accept. At the moment, the only types defined are: `TENSORBOARD` and `CROSSVALIDATION`. If an `ObservedValue` has type `TENSORBOARD`, it means that its `Any` object will contain data which can be serialized to Tensorflow event files, therefore it can be parsed only by a `ParameterObserver` which can read `TENSORDBOARD` objects.   
 
 ### SGObject
+
+Base class `CSGObject` was also extended with an observable and a custom method to emit `ObservedValue` objects.
+```c++
+void CSGObject::observe(const ObservedValue value)
+{
+	m_subscriber_params->on_next(value);
+}
+``` 
+Basically, when we want to make a measurement of a value, we have just to build the `ObservedValue`object and then to pass it to the `observe()` method. `RxCpp` will take care of sending it to all the observers.
+
+### Example
+
+### References
