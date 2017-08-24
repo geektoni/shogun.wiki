@@ -2,14 +2,14 @@
 
 ## Summary
 
-Premature stopping feature enable us to write algorithms that can be stopped prematurely and yet obtain some meaningful result from the computation that has been done. This is meant to be a small guide to summarize what this feature consist of and how it is implemented, so that developers can have a better insight on what was done and how.
+Premature stopping feature enables us to write algorithms that can be stopped prematurely and yet obtain some meaningful result from the computation that has been done. This is meant to be a small guide to summarize what this feature consists of and how it is implemented so that developers can have a better insight on what was done and how.
 
 ## Implementation
 
 At the present moment, this feature is implemented only for `CMachine` derived classes, which means that only algorithms which inherit from `CMachine` will be able to benefit from the premature stopping feature.
-Here I will show some code snippets (taken directly from `Machine.h`) which show which methods and member variables were added.
+Here I will show some code snippets (taken directly from `src/shogun/base/machine/Machine.h`) which show which methods and member variables were added.
 
-To manage user's signals, the [RxCpp]() library was used which enabled us to easily implement an observer pattern. There is a global observable object which all algorithms can observe. For instance, when the user decide to terminate the execution of a machine, this global observable will send a signal to the machine which will act accordingly to the message received.
+To manage user's signals, the [RxCpp](https://github.com/Reactive-Extensions/RxCpp/) library was used which enabled us to easily implement an observer pattern. There is a global observable which all algorithms can observe. For instance, when the user decides to terminate the execution of a machine, this global observable will send a signal to the machine which will act accordingly to the message received.
 
 To make a machine observe the global observable we used this method:
 ```c++
@@ -29,15 +29,14 @@ rxcpp::subscription CMachine::connect_to_signal_handler()
 ```
 
 ### Member variables
-First of all, there are some member variables which are used to manage everything:
-* `std::atomic<bool> m_cancel_computation`: atomic flag which is used to signal when an algorithm need to be prematurely stopped;
-* `std::atomic<bool> m_pause_computation_flag`: atomic flag which is used to signal when an algorithm needs to be paused;
+First of all, some member variables were added:
+* `std::atomic<bool> m_cancel_computation`: atomic flag which is used to indicate when an algorithm needs to be prematurely stopped;
+* `std::atomic<bool> m_pause_computation_flag`: atomic flag which is used to indicate when an algorithm needs to be paused;
 * `std::condition_variable m_pause_computation`: conditional variable used to make threads wait;
-* `std::mutex mutex`: used to pause thread when dealing with multithreaded environments;
 
 ### Methods
 
-There are then three methods which can be used to manage these variables and implement the stopping/pausing/resuming behavior of algorithms. These method are pretty self-explicative and their usage is quite the same for all possible implementations, for these reason a macro was defined to simply developer's life. If one want to simply add to its method premature stopping capabilities, it just need to add this macro on top of his loop statements. 
+There are then three methods which can be used to manage these variables and implement the stopping/pausing/resuming behaviour of algorithms. These methods are pretty self-explicative and their usage is quite standard. For these reasons, a macro was defined to simplify developer's life. If one wants to simply add to its method premature stopping capabilities, it just needs to add this macro on top of his loop statements.  
 ```c++
 SG_FORCED_INLINE bool cancel_computation() const;
 SG_FORCED_INLINE void pause_computation();
@@ -75,7 +74,7 @@ virtual void on_complete()
 {
 }
 ```
-Inside these method, the algorithm's developer can wrote whichever actions he wants. These methods can be used to add an additional behavior to the machine (for example, print some diagnostic information). 
+Inside these methods, the algorithm's developer can write whichever actions he wants. These methods can be used to add an additional behaviour to the machine (for example, print some diagnostic information).  
 
 ### Example
 
