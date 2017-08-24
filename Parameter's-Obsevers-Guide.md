@@ -65,4 +65,4 @@ void CSGObject::list_observable_parameters();
 
 ### Example
 
-### References
+Please give a look at whichever implementation present into `src/shogun/lib/parameter_observers` to see how to create your own parameter's observer. A simple example could the [ParameterObserverCV.h](https://github.com/shogun-toolbox/shogun/blob/58defef3214e477acae86bb846a29077a93f0499/src/shogun/lib/parameter_observers/ParameterObserverCV.h) class which is used to observe `CrossValidation` parameters.
